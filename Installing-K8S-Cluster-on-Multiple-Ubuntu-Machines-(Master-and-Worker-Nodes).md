@@ -183,32 +183,30 @@ Again we need to set /proc/sys/net/bridge/bridge-nf-call-iptables to 1 by runnin
     $ sudo su
     # sysctl net.bridge.bridge-nf-call-iptables=1 
 
-Then check if a 10-flannel.conflist file has been placed in the /etc/cni/net.d folder. Since this file will be needed when the worker node joins the cluster, and flannel cni pod got installed on worker nodes.
+Then check if a 10-flannel.conflist file has been placed in the /etc/cni/net.d folder. Since this file will be needed when the worker node joins the cluster, and flannel cni pod got installed on worker nodes. [see this issue report: [https://github.com/rancher/rancher/issues/13484](https://github.com/rancher/rancher/issues/13484)]
 
     # cd /etc/cni/net.d
 
 If no files there or even the folder does not exist. Run the following to create the 10-flannel.conflist and place it under the /etc/cni/net.d folder
 
-<pre><code>
-# mkdir -p /etc/cni/net.d
-# cat > /etc/cni/net.d/10-flannel.conflist <<EOF
-{
-    "name": "cbr0",
-    "plugins": [
-        {
-            "type": "flannel",
-            "delegate": {
-                "hairpinMode": true,
-                "isDefaultGateway": true
-            }
-        },
-        {
-            "type": "portmap",
-            "capabilities": {
-                "portMappings": true
-            }
-        }
-    ]
-}
-EOF
-</code></pre>
+> # mkdir -p /etc/cni/net.d
+> # cat > /etc/cni/net.d/10-flannel.conflist <<EOF
+> {
+>     "name": "cbr0",
+>     "plugins": [
+>         {
+>             "type": "flannel",
+>             "delegate": {
+>                 "hairpinMode": true,
+>                 "isDefaultGateway": true
+>             }
+>         },
+>         {
+>             "type": "portmap",
+>             "capabilities": {
+>                 "portMappings": true
+>             }
+>         }
+>     ]
+> }
+> EOF
