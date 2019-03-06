@@ -240,16 +240,18 @@ kube-system   kubernetes-dashboard-57df4db6b-bcmkv   1/1     Running   0        
 
 * Check Node High-Level Status
 
-    ubuntu@k8smaster:~$ kubectl get nodes
+<pre><code>ubuntu@k8smaster:~$ kubectl get nodes
 
-    NAME         STATUS   ROLES    AGE     VERSION
-    k8smaster    Ready    master   7h11m   v1.13.4
-    k8sworker1   Ready    <none>   6h1m    v1.13.4
-    k8sworker2   Ready    <none>   114m    v1.13.4
+NAME         STATUS   ROLES    AGE     VERSION
+k8smaster    Ready    master   7h11m   v1.13.4
+k8sworker1   Ready    <none>   6h1m    v1.13.4
+k8sworker2   Ready    <none>   114m    v1.13.4
+</code></pre>
 
 * Check Node Detailed Status
 
 <pre><code>ubuntu@k8smaster:~$ kubectl describe node/k8sworker1
+
 Name:               k8sworker1
 Roles:              <none>
 Labels:             beta.kubernetes.io/arch=amd64
@@ -315,8 +317,14 @@ Events:              <none>
 </code></pre>
 
 
+* Read Node's Detailed Real-Time Log
 
-    
+Log in at the corresponding worker node which you want to inspect its log, and run the following command (journalctl, -f means starts from latest log):
+
+    ubuntu@k8sworker2:~$ journalctl -f
+    -- Logs begin at Mon 2019-03-04 18:49:23 CST. --
+    Mar 05 21:16:33 k8sworker2 kernel: input: VirtualBox USB Tablet as /devices/pci0000:00/0000:00:06.0/usb1/1-1/11:1.0/0003:80EE:0021.0005/input/input11
+    Mar 05 21:16:33 k8sworker2 kernel: hid-generic 0003:80EE:0021.0005: input,hidraw0: USB HID v1.10 Mouse [VirtualBox USB Tablet] on usb-0000:00:06.0-1/input0
 
    
     
