@@ -130,13 +130,13 @@ You should see several system pods already running. But CoreDNS Pod is not runni
 
 To install the Flannel pod network, run the following command:
 
-    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/a70459be0084506e4ec919aa1c114638878db11b/Documentation/kube-flannel.yml
+    $ kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/a70459be0084506e4ec919aa1c114638878db11b/Documentation/kube-flannel.yml
 
 After some time, you will notice that all pods shift to the running state
 
 Next, we will install the dashboard. To install the Dashboard, run the following command: (tutorial used an obsolete .yaml link)
 
-    kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml  
+    $ kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml  
 
 After a couple of minutes, your dashboard is now ready with it’s the pod in the running state.
 
@@ -172,8 +172,6 @@ This command will give you the token required for your dashboard login
 
 You should get the token like this:
 
- 
- 
- 
- eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRhc2hib2FyZC10b2tlbi03cGw0biIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJkYXNoYm9hcmQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJhNzYxYzQ0NS0zZjhkLTExZTktYWFiOS0wODAwMjc4MmJhYWIiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6ZGVmYXVsdDpkYXNoYm9hcmQifQ.XtX-ocOMrO2VPvNkeUCgOVz0uA125SmXen9F4GYtH0JJU1_sI4hBfXA04u492n-jDd6WA4-_uBFhdecjK2L-ocY25QJJoaZ2W8Ofe2t1kn8U1mt-JwSxq_6c_Q7NSkzISHXld-TGDNffZg0y8avaU3NEUhzXueQ2NDM4E6B0cxw9zix0BhHJm9RfavGYsIw8f4_RpOsctM3G21FqJHFLFC9gWFSQa_9QdjtgChy81hL2EfMhU6keMu6lcZEPT7QUhQY-Vj5mb-elfFZefOHk4ihVXlOYDddwJ9CgE9XNXDtXHHPZv58QLS5y9b4m4BA4o4qA__opXgBJNAAmhFgIcg
+    [example only, do not copy] eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRhc2hib2FyZC10b2tlbi03cGw0biIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJkYXNoYm9hcmQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJhNzYxYzQ0NS0zZjhkLTExZTktYWFiOS0wODAwMjc4MmJhYWIiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6ZGVmYXVsdDpkYXNoYm9hcmQifQ.XtX-ocOMrO2VPvNkeUCgOVz0uA125SmXen9F4GYtH0JJU1_sI4hBfXA04u492n-jDd6WA4-_uBFhdecjK2L-ocY25QJJoaZ2W8Ofe2t1kn8U1mt-JwSxq_6c_Q7NSkzISHXld-TGDNffZg0y8avaU3NEUhzXueQ2NDM4E6B0cxw9zix0BhHJm9RfavGYsIw8f4_RpOsctM3G21FqJHFLFC9gWFSQa_9QdjtgChy81hL2EfMhU6keMu6lcZEPT7QUhQY-Vj5mb-elfFZefOHk4ihVXlOYDddwJ9CgE9XNXDtXHHPZv58QLS5y9b4m4BA4o4qA__opXgBJNAAmhFgIcg
 
+And copy this
