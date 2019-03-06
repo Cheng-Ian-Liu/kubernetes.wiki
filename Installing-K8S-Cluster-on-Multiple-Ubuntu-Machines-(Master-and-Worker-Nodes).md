@@ -1,1 +1,1 @@
-Recently I am experimenting with K8S installation by following this great tutorial online (https://www.edureka.co/blog/install-kubernetes-on-ubuntu)
+Recently I am experimenting with K8S installation by following this great tutorial online ([https://www.edureka.co/blog/install-kubernetes-on-ubuntu](https://www.edureka.co/blog/install-kubernetes-on-ubuntu), ). But since the K8S version has been changed, I had encountered numerous  
