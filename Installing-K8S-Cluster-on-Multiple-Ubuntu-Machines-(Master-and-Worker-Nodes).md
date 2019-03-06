@@ -5,5 +5,7 @@ Recently I am experimenting with K8S installation by following this great tutori
   * Three Ubuntu 16.04 VMs running on VirtualBox hypervisor environment on top of a powerful TensorBook laptop (6 pCPU/12vCPU, 32G RAM)
   * Each Ubuntu VM has 2 vCPUs, 8G RAM, 60G Storage, 3 vNIC (one NAT (for Internet), one Bridged (for Management Interface), and one Internal Network (for inter-VM communication))
 
+* Pre-Installation Steps On Both Master & Slaves/Workers (To Install Kubernetes)
 
+The following steps have to be executed on both the master and node machines. Let’s call the the master as 'k8smaster' and node as 'k8sworker1' and 'k8sworker2'. 
 
