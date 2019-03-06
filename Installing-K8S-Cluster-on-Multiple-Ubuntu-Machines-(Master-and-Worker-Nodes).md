@@ -1,4 +1,4 @@
-Recently I am experimenting with K8S cluster setup by following this great tutorial online (Website Link: [https://www.edureka.co/blog/install-kubernetes-on-ubuntu](https://www.edureka.co/blog/install-kubernetes-on-ubuntu), Video Link: [https://www.youtube.com/watch?v=UWg3ORRRF60](https://www.youtube.com/watch?v=UWg3ORRRF60)). But since the K8S version has been changed, I had encountered numerous issues before I finally set up a one-master, two-worker cluster. Here I would like to share my experience with folks.
+Recently I have been experimenting with K8S cluster setup by following some great online tutorials (Website Link: [https://www.edureka.co/blog/install-kubernetes-on-ubuntu](https://www.edureka.co/blog/install-kubernetes-on-ubuntu), Video Link: [https://www.youtube.com/watch?v=UWg3ORRRF60](https://www.youtube.com/watch?v=UWg3ORRRF60)). But since the K8S version has been changed (1.11 to latest 1.13), I had encountered numerous issues before I was finally able to set up a one-master, two-worker cluster. Here I would like to share my experience with folks.
 
 ## Environment
 
@@ -219,8 +219,7 @@ Then go back to Master Node and check the status. It may take a few minutes for 
 
 Bingo! If you get the following pod status, that means your one-master, two-worker cluster is set up successfully. You can also view your K8S dashboard to see more details.
 
-<pre><code>
-ubuntu@k8smaster:~$ kubectl get pod -o wide --all-namespaces
+<pre><code>ubuntu@k8smaster:~$ kubectl get pod -o wide --all-namespaces
 NAMESPACE     NAME                                   READY   STATUS    RESTARTS   AGE     IP           NODE         NOMINATED NODE   READINESS GATES
 kube-system   coredns-86c58d9df4-l6vbp               1/1     Running   0          7h6m    10.244.0.2   k8smaster    <none>           <none>
 kube-system   coredns-86c58d9df4-sfj44               1/1     Running   0          7h6m    10.244.0.3   k8smaster    <none>           <none>
@@ -237,7 +236,89 @@ kube-system   kube-scheduler-k8smaster               1/1     Running   0        
 kube-system   kubernetes-dashboard-57df4db6b-bcmkv   1/1     Running   0          7h1m    10.244.0.4   k8smaster    <none>           <none>
 </code></pre>
     
+## Debug Tricks
 
+* Check Node High-Level Status
+
+    ubuntu@k8smaster:~$ kubectl get nodes
+
+    NAME         STATUS   ROLES    AGE     VERSION
+    k8smaster    Ready    master   7h11m   v1.13.4
+    k8sworker1   Ready    <none>   6h1m    v1.13.4
+    k8sworker2   Ready    <none>   114m    v1.13.4
+
+* Check Node Detailed Status
+
+<pre><code>ubuntu@k8smaster:~$ kubectl describe node/k8sworker1
+Name:               k8sworker1
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/hostname=k8sworker1
+Annotations:        flannel.alpha.coreos.com/backend-data: {"VtepMAC":"5a:f4:fb:06:bf:1a"}
+                    flannel.alpha.coreos.com/backend-type: vxlan
+                    flannel.alpha.coreos.com/kube-subnet-manager: true
+                    flannel.alpha.coreos.com/public-ip: 10.0.2.15
+                    kubeadm.alpha.kubernetes.io/cri-socket: /var/run/dockershim.sock
+                    node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Tue, 05 Mar 2019 16:26:24 -0600
+Taints:             <none>
+Unschedulable:      false
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Tue, 05 Mar 2019 22:28:53 -0600   Tue, 05 Mar 2019 20:26:51 -0600   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Tue, 05 Mar 2019 22:28:53 -0600   Tue, 05 Mar 2019 20:26:51 -0600   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Tue, 05 Mar 2019 22:28:53 -0600   Tue, 05 Mar 2019 20:26:51 -0600   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Tue, 05 Mar 2019 22:28:53 -0600   Tue, 05 Mar 2019 20:28:52 -0600   KubeletReady                 kubelet is posting ready status. AppArmor enabled
+Addresses:
+  InternalIP:  20.0.1.3
+  Hostname:    k8sworker1
+Capacity:
+ cpu:                4
+ ephemeral-storage:  60809268Ki
+ hugepages-2Mi:      0
+ memory:             8069636Ki
+ pods:               110
+Allocatable:
+ cpu:                4
+ ephemeral-storage:  56041821297
+ hugepages-2Mi:      0
+ memory:             7967236Ki
+ pods:               110
+System Info:
+ Machine ID:                 153bd14a3e944762a552ae104fe8c216
+ System UUID:                5B08BE38-7D9C-4671-B958-63CEE3BE7899
+ Boot ID:                    d71d62b5-7a66-4ef1-bee7-efa9aebb5a8a
+ Kernel Version:             4.15.0-29-generic
+ OS Image:                   Ubuntu 16.04.5 LTS
+ Operating System:           linux
+ Architecture:               amd64
+ Container Runtime Version:  docker://18.6.1
+ Kubelet Version:            v1.13.4
+ Kube-Proxy Version:         v1.13.4
+PodCIDR:                     10.244.1.0/24
+Non-terminated Pods:         (2 in total)
+  Namespace                  Name                           CPU Requests  CPU Limits  Memory Requests  Memory Limits  AGE
+  ---------                  ----                           ------------  ----------  ---------------  -------------  ---
+  kube-system                kube-flannel-ds-amd64-9jmgv    100m (2%)     100m (2%)   50Mi (0%)        50Mi (0%)      6h2m
+  kube-system                kube-proxy-m2lk8               0 (0%)        0 (0%)      0 (0%)           0 (0%)         6h2m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                100m (2%)  100m (2%)
+  memory             50Mi (0%)  50Mi (0%)
+  ephemeral-storage  0 (0%)     0 (0%)
+Events:              <none>
+</code></pre>
+
+
+
+    
+
+   
     
 
 
