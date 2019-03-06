@@ -9,3 +9,5 @@ Recently I am experimenting with K8S installation by following this great tutori
 
 The following steps have to be executed on both the master and node machines. Let’s call the the master as 'k8smaster' and node as 'k8sworker1' and 'k8sworker2'. 
 
+    $ sudo su
+    # apt-get update
