@@ -1,4 +1,6 @@
-Recently I have been experimenting with K8S cluster setup by following some great online tutorials (Website Link: [https://www.edureka.co/blog/install-kubernetes-on-ubuntu](https://www.edureka.co/blog/install-kubernetes-on-ubuntu), Video Link: [https://www.youtube.com/watch?v=UWg3ORRRF60](https://www.youtube.com/watch?v=UWg3ORRRF60)). But since the K8S version has been changed (1.11 to latest 1.13), I had encountered numerous issues before I was finally able to set up a one-master, two-worker cluster. Here I would like to share my experience with folks.
+Recently I have been experimenting with K8S cluster setup by following some great online tutorials 
+(Website Link: [https://www.edureka.co/blog/install-kubernetes-on-ubuntu](https://www.edureka.co/blog/install-kubernetes-on-ubuntu)
+Video Link: [https://www.youtube.com/watch?v=UWg3ORRRF60](https://www.youtube.com/watch?v=UWg3ORRRF60)). But since the K8S version has been changed (1.11 to latest 1.13), I had encountered numerous issues before I was finally able to set up a one-master, two-worker cluster. Here I would like to share my experience with folks.
 
 ## Environment
 
