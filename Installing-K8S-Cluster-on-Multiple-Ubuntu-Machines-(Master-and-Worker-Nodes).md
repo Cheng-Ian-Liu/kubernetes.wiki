@@ -2,7 +2,7 @@ Recently I am experimenting with K8S installation by following this great tutori
 
 * Environment
 
-* * Three Ubuntu 16.04 VMs running on VirtualBox hypervisor environment on top of a powerful TensorBook laptop (8 Core CPU, 32G RAM)
+** Three Ubuntu 16.04 VMs running on VirtualBox hypervisor environment on top of a powerful TensorBook laptop (8 Core CPU, 32G RAM)
 
 
 
