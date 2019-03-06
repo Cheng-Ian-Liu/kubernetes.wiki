@@ -25,7 +25,7 @@ Note down the IP addresses of the 3 VMs which you would like to use for inter-VM
 
     # vim /etc/hosts
 
-Should look like this (using Master node as an example)
+Should look like this (Master node as an example, do the same for all other nodes)
 
     # cat /etc/hosts
     127.0.0.1       localhost
@@ -38,3 +38,24 @@ Should look like this (using Master node as an example)
     ...
     ...
 
+Also make sure these interfaces's IP addresses are fixed (manually assigned), instead of DHCP assigned. That's part of the reason why I used the 3rd vNIC interface (internal network) as the inter-node communication interface.
+
+Install open-ssh server
+
+     # apt-get install openssh-server  
+
+Install Docker
+
+     # apt-get update 
+     # apt-get install -y docker.io
+
+Next we have to install these 3 essential components for setting up Kubernetes environment: kubeadm, kubectl, and kubelet.
+
+Run the following commands before installing the Kubernetes environment.
+
+    # apt-get update && apt-get install -y apt-transport-https curl
+    # curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+    # cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
+    deb http://apt.kubernetes.io/ kubernetes-xenial main
+    EOF
+    # apt-get update
