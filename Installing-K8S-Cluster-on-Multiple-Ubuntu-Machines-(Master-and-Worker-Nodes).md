@@ -189,26 +189,26 @@ Then check if a 10-flannel.conflist file has been placed in the /etc/cni/net.d f
 
 If no files there or even the folder does not exist. Run the following to create the 10-flannel.conflist and place it under the /etc/cni/net.d folder
 
-mkdir -p /etc/cni/net.d
-cat > /etc/cni/net.d/10-flannel.conflist <<EOF
-{
-    "name": "cbr0",
-    "plugins": [
-        {
-            "type": "flannel",
-            "delegate": {
-                "hairpinMode": true,
-                "isDefaultGateway": true
+    # mkdir -p /etc/cni/net.d
+    # cat > /etc/cni/net.d/10-flannel.conflist <<EOF
+    {
+        "name": "cbr0",
+        "plugins": [
+            {
+                "type": "flannel",
+                "delegate": {
+                    "hairpinMode": true,
+                    "isDefaultGateway": true
+                }
+            },
+            {
+                "type": "portmap",
+                "capabilities": {
+                    "portMappings": true
+                }
             }
-        },
-        {
-            "type": "portmap",
-            "capabilities": {
-                "portMappings": true
-            }
-        }
-    ]
-}
-EOF
+        ]
+    }
+    EOF
 
 
