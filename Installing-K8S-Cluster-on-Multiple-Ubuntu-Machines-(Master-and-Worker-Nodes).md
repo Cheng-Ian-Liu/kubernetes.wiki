@@ -2,7 +2,8 @@ Recently I am experimenting with K8S installation by following this great tutori
 
 * Environment
 
-  * Three Ubuntu 16.04 VMs running on VirtualBox hypervisor environment on top of a powerful TensorBook laptop (8 Core CPU, 32G RAM)
+  * Three Ubuntu 16.04 VMs running on VirtualBox hypervisor environment on top of a powerful TensorBook laptop (6 pCPU/12vCPU, 32G RAM)
+  * Each Ubuntu VM has 2 vCPUs, 8G RAM, 60G Storage, 3 vNIC (one NAT (for Internet), one Bridged (for Management Interface), and one Internal Network (for inter-VM communication))
 
 
 
