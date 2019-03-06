@@ -21,3 +21,20 @@ If you did not name the 3 VMs properly when you created them, you can always cha
 
     [Optional] # vim /etc/hostname
 
+Note down the IP addresses of the 3 VMs which you would like to use for inter-VM (inter-node) communication, in my case, it is the 3rd vNIC interface (VirtualBox internal network) I created. Now go to the ‘hosts’ file on both the master and worker nodes and add an entry specifying their respective IP addresses along with their names ‘k8smaster’ and ‘k8sworker1’, ‘k8sworker2’. This is used for referencing them in the cluster. 
+
+    # vim /etc/hosts
+
+Should look like this (using Master node as an example)
+
+    # cat /etc/hosts
+    127.0.0.1       localhost
+    127.0.1.1       k8smaster
+    20.0.1.2        k8smaster    <----- added
+    20.0.1.3        k8sworker1   <----- added
+    20.0.1.4        k8sworker2   <----- added
+    # The following lines are desirable for IPv6 capable hosts
+    ::1     ip6-localhost ip6-loopback
+    ...
+    ...
+
