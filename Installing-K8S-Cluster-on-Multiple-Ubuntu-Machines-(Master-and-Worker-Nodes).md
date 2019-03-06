@@ -72,7 +72,8 @@ This will open a text editor, enter the following line after the last “Environ
 
     Environment="cgroup-driver=systemd/cgroup-driver=cgroupfs"
 
-### [Special Attention]  Make sure all 3 VMs can pull images from Docker Hub, by testing pulling a hello-world image from Docker Hub
+### [Special Attention]  
+Make sure all 3 VMs can pull images from Docker Hub, by testing pulling a hello-world image from Docker Hub
 
     # Docker pull hello-world
 
