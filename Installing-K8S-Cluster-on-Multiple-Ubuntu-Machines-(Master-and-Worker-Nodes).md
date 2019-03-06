@@ -131,6 +131,49 @@ You should see several system pods already running. But CoreDNS Pod is not runni
 To install the Flannel pod network, run the following command:
 
     kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/a70459be0084506e4ec919aa1c114638878db11b/Documentation/kube-flannel.yml
-    
 
 After some time, you will notice that all pods shift to the running state
+
+Next, we will install the dashboard. To install the Dashboard, run the following command: (tutorial used an obsolete .yaml link)
+
+    kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended/kubernetes-dashboard.yaml  
+
+After a couple of minutes, your dashboard is now ready with it’s the pod in the running state.
+
+By default dashboard will not be visible on the Master VM. Run the following command in the command line to open a proxy to allow access
+
+    $ kubectl proxy
+
+This command will take a terminal, so you need to open a new terminal
+
+To view the dashboard in the browser, navigate to the following address in the browser of your Master VM: 
+
+    http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/
+
+You will then be prompted with this page, to enter the credentials:
+
+In this step, we will create the service account for the dashboard and get it’s credentials for the token
+
+Run the following commands:
+
+This command will create a service account for dashboard in the default namespace
+
+    $ kubectl create serviceaccount dashboard -n default
+
+This command will add the cluster binding rules to your dashboard account
+
+    $ kubectl create clusterrolebinding dashboard-admin -n default \
+      --clusterrole=cluster-admin \
+      --serviceaccount=default:dashboard
+
+This command will give you the token required for your dashboard login
+
+    $ kubectl get secret $(kubectl get serviceaccount dashboard -o jsonpath="{.secrets[0].name}") -o jsonpath="{.data.token}" | base64 --decode
+
+You should get the token like this:
+
+ 
+ 
+ 
+ eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRhc2hib2FyZC10b2tlbi03cGw0biIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJkYXNoYm9hcmQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJhNzYxYzQ0NS0zZjhkLTExZTktYWFiOS0wODAwMjc4MmJhYWIiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6ZGVmYXVsdDpkYXNoYm9hcmQifQ.XtX-ocOMrO2VPvNkeUCgOVz0uA125SmXen9F4GYtH0JJU1_sI4hBfXA04u492n-jDd6WA4-_uBFhdecjK2L-ocY25QJJoaZ2W8Ofe2t1kn8U1mt-JwSxq_6c_Q7NSkzISHXld-TGDNffZg0y8avaU3NEUhzXueQ2NDM4E6B0cxw9zix0BhHJm9RfavGYsIw8f4_RpOsctM3G21FqJHFLFC9gWFSQa_9QdjtgChy81hL2EfMhU6keMu6lcZEPT7QUhQY-Vj5mb-elfFZefOHk4ihVXlOYDddwJ9CgE9XNXDtXHHPZv58QLS5y9b4m4BA4o4qA__opXgBJNAAmhFgIcg
+
