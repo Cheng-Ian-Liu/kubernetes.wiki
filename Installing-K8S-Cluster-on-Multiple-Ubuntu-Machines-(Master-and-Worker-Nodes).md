@@ -49,7 +49,7 @@ Install Docker
      # apt-get update 
      # apt-get install -y docker.io
 
-Next we have to install these 3 essential components for setting up Kubernetes environment: kubeadm, kubectl, and kubelet.
+Next we have to install these 3 essential components for setting up Kubernetes environment: **kubeadm, kubectl, and kubelet**.
 
 Run the following commands before installing the Kubernetes environment.
 
@@ -59,3 +59,39 @@ Run the following commands before installing the Kubernetes environment.
     deb http://apt.kubernetes.io/ kubernetes-xenial main
     EOF
     # apt-get update
+
+Now its time to install the 3 essential components. **Kubelet** is the lowest level component in Kubernetes. It’s responsible for what’s running on an individual machine. **Kuebadm** is used for administrating the Kubernetes cluster. **Kubectl **is used for controlling the configurations on various nodes inside the cluster.
+
+    # apt-get install -y kubelet kubeadm kubectl 
+
+Next, we will change the configuration file of Kubernetes a little bit. Run the following command:
+
+    # vim /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+
+This will open a text editor, enter the following line after the last “Environment Variable”:
+
+    Environment="cgroup-driver=systemd/cgroup-driver=cgroupfs"
+
+[Special Attention] Make sure all 3 VMs can pull images from Docker Hub, by testing pulling a hello-world image from Docker Hub
+
+    # Docker pull hello-world
+
+If you cannot access Docker hub, check your Internet access. If Internet access is Ok, but just Docker pull not working, please add nameservers in the /etc/resolve.conf file
+
+    # vim /etc/resolv.conf
+
+Add the following two lines in the file
+
+	nameserver 8.8.8.8
+	nameserver 8.8.4.4
+
+Then run the following to restart docker
+
+    sudo systemctl daemon-reload 
+    sudo systemctl restart docker
+    sudo systemctl status docker
+
+
+Huuray! You have successfully installed Kubernetes environment on all the machines now!
+
+As of now, only the Kubernetes environment has been setup. But now, it is time to install Kubernetes completely, by moving onto the next 2 phases, where we will individually set the configurations in all the machines.
