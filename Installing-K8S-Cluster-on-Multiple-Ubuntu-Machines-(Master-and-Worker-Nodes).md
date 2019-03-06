@@ -211,4 +211,33 @@ If no files there or even the folder does not exist. Run the following to create
     }
     EOF
 
+Then the worker node is ready to join the cluster. Copy the "kubeadm join ..." command you saved earlier
+
+    [example, do not copy directly] kubeadm join 20.0.1.2:6443 --token 5o0l5u.dqt17heerrluxwgm --discovery-token-ca-cert-hash sha256:9e52ab903234baa0c1ff8dabde48ec0dc34f5222dcde34a722f20c4e23461710
+
+Then go back to Master Node and check the status. It may take a few minutes for the worker node to fully join the cluster (both Kubeproxy and Flannel pod are instantiated).
+
+Bingo! If you get the following pod status, that means your one-master, two-worker cluster is set up successfully. You can also view your K8S dashboard to see more details.
+
+<pre><code>
+ubuntu@k8smaster:~$ kubectl get pod -o wide --all-namespaces
+NAMESPACE     NAME                                   READY   STATUS    RESTARTS   AGE     IP           NODE         NOMINATED NODE   READINESS GATES
+kube-system   coredns-86c58d9df4-l6vbp               1/1     Running   0          7h6m    10.244.0.2   k8smaster    <none>           <none>
+kube-system   coredns-86c58d9df4-sfj44               1/1     Running   0          7h6m    10.244.0.3   k8smaster    <none>           <none>
+kube-system   etcd-k8smaster                         1/1     Running   0          7h5m    20.0.1.2     k8smaster    <none>           <none>
+kube-system   kube-apiserver-k8smaster               1/1     Running   0          7h5m    20.0.1.2     k8smaster    <none>           <none>
+kube-system   kube-controller-manager-k8smaster      1/1     Running   0          7h5m    20.0.1.2     k8smaster    <none>           <none>
+kube-system   kube-flannel-ds-amd64-9jmgv            1/1     Running   2          5h56m   20.0.1.3     k8sworker1   <none>           <none>
+kube-system   kube-flannel-ds-amd64-b4t8l            1/1     Running   0          7h4m    20.0.1.2     k8smaster    <none>           <none>
+kube-system   kube-flannel-ds-amd64-gxgd6            1/1     Running   2          109m    20.0.1.4     k8sworker2   <none>           <none>
+kube-system   kube-proxy-m2lk8                       1/1     Running   0          5h56m   20.0.1.3     k8sworker1   <none>           <none>
+kube-system   kube-proxy-pcpmr                       1/1     Running   0          7h6m    20.0.1.2     k8smaster    <none>           <none>
+kube-system   kube-proxy-svjc5                       1/1     Running   0          109m    20.0.1.4     k8sworker2   <none>           <none>
+kube-system   kube-scheduler-k8smaster               1/1     Running   0          7h5m    20.0.1.2     k8smaster    <none>           <none>
+kube-system   kubernetes-dashboard-57df4db6b-bcmkv   1/1     Running   0          7h1m    10.244.0.4   k8smaster    <none>           <none>
+</code></pre>
+    
+
+    
+
 
