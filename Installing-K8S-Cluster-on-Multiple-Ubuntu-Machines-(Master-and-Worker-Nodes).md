@@ -97,5 +97,34 @@ Huuray! You have successfully installed Kubernetes environment on all the machin
 
 As of now, only the Kubernetes environment has been setup. But now, it is time to install Kubernetes completely, by moving onto the next 2 phases, where we will individually set the configurations in all the machines.
 
-## Setup Master Node Only
+## Steps on Master Node Only (pay attention, quite a lot changed from Tutorial)
+
+We will now start our Kubernetes cluster from the master’s machine. Since I used Flannel CNI instead of Calico CNI for networking, we need to set /proc/sys/net/bridge/bridge-nf-call-iptables to 1 by running 
+
+    # sysctl net.bridge.bridge-nf-call-iptables=1 
+
+to pass bridged IPv4 traffic to iptables’ chains. This is a requirement for some CNI plugins to work, for more information please see [https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#pod-network](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/#pod-network)
+
+Now run the following command to initiate the cluster using kubeadm (an administration tool by K8S). Note that the --pod-network-cidr=10.244.0.0/16 is required by Flannel CNI. Calico will use a different subnet.
+
+    # kubeadm init --apiserver-advertise-address=<ip-address-of-k8smaster-vm> --pod-network-cidr=10.244.0.0/16
+
+This command can take some time to run. After successfully running the above command, run the following commands mentioned from the above output as a non-root user. These commands allow a non-root user to use the kubectl tool for configuring the cluster.
+
+    # Ctrl + C to exit root user
+    $ mkdir -p $HOME/.kube
+    $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+    $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+To verify, if kubectl is working or not, run the following command. 
+
+    $ kubectl get pods -o wide --all-namespaces
+
+You should see several system pods already running. But CoreDNS Pod is not running, because it is waiting for the CNI networking pod to be instantiated.
+
+To install the Flannel pod network, run the following command:
+
+    kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/a70459be0084506e4ec919aa1c114638878db11b/Documentation/kube-flannel.yml
+    
+
 
