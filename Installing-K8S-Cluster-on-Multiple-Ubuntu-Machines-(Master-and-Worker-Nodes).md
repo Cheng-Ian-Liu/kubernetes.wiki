@@ -174,4 +174,41 @@ You should get the token like this:
 
     [example only, do not copy] eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRhc2hib2FyZC10b2tlbi03cGw0biIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJkYXNoYm9hcmQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJhNzYxYzQ0NS0zZjhkLTExZTktYWFiOS0wODAwMjc4MmJhYWIiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6ZGVmYXVsdDpkYXNoYm9hcmQifQ.XtX-ocOMrO2VPvNkeUCgOVz0uA125SmXen9F4GYtH0JJU1_sI4hBfXA04u492n-jDd6WA4-_uBFhdecjK2L-ocY25QJJoaZ2W8Ofe2t1kn8U1mt-JwSxq_6c_Q7NSkzISHXld-TGDNffZg0y8avaU3NEUhzXueQ2NDM4E6B0cxw9zix0BhHJm9RfavGYsIw8f4_RpOsctM3G21FqJHFLFC9gWFSQa_9QdjtgChy81hL2EfMhU6keMu6lcZEPT7QUhQY-Vj5mb-elfFZefOHk4ihVXlOYDddwJ9CgE9XNXDtXHHPZv58QLS5y9b4m4BA4o4qA__opXgBJNAAmhFgIcg
 
-And copy this
+And copy the token to the dashboard login page to log in. Now you should have successfully logged into your dashboard! You can use Dashboard to monitor your cluster's status.
+
+## Steps For Worker Nodes Only (k8sworker 1 and k8sworker2)
+
+Again we need to set /proc/sys/net/bridge/bridge-nf-call-iptables to 1 by running 
+
+    $ sudo su
+    # sysctl net.bridge.bridge-nf-call-iptables=1 
+
+Then check if a 10-flannel.conflist file has been placed in the /etc/cni/net.d folder. Since this file will be needed when the worker node joins the cluster, and flannel cni pod got installed on worker nodes.
+
+    # cd /etc/cni/net.d
+
+If no files there or even the folder does not exist. Run the following to create the 10-flannel.conflist and place it under the /etc/cni/net.d folder
+
+<pre><code>
+# mkdir -p /etc/cni/net.d
+# cat > /etc/cni/net.d/10-flannel.conflist <<EOF
+{
+    "name": "cbr0",
+    "plugins": [
+        {
+            "type": "flannel",
+            "delegate": {
+                "hairpinMode": true,
+                "isDefaultGateway": true
+            }
+        },
+        {
+            "type": "portmap",
+            "capabilities": {
+                "portMappings": true
+            }
+        }
+    ]
+}
+EOF
+</code></pre>
