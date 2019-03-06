@@ -113,7 +113,7 @@ This command can take some time to run. After successfully running the above com
 
 (1) note down the final section of the output where it says: "you can now join any number of machines by running the following command on each node as root". You need this at later steps for Worker Node to join the cluster.
 
-    example looks like: kubeadm join 20.0.1.2:6443 --token 5o0l5u.dqt17heerrluxwgm --discovery-token-ca-cert-hash sha256:9e52ab903234baa0c1ff8dabde48ec0dc34f5222dcde34a722f20c4e23461710
+    [Just For Example, Do Not Copy] kubeadm join 20.0.1.2:6443 --token 5o0l5u.dqt17heerrluxwgm --discovery-token-ca-cert-hash sha256:9e52ab903234baa0c1ff8dabde48ec0dc34f5222dcde34a722f20c4e23461710
 
 (2) run the following commands mentioned from the above output as a non-root user. These commands allow a non-root user to use the kubectl tool for configuring the cluster.
 
