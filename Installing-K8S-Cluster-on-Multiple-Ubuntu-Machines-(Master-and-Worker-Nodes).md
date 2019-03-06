@@ -109,7 +109,13 @@ Now run the following command to initiate the cluster using kubeadm (an administ
 
     # kubeadm init --apiserver-advertise-address=<ip-address-of-k8smaster-vm> --pod-network-cidr=10.244.0.0/16
 
-This command can take some time to run. After successfully running the above command, run the following commands mentioned from the above output as a non-root user. These commands allow a non-root user to use the kubectl tool for configuring the cluster.
+This command can take some time to run. After successfully running the above command, do two things 
+
+(1) note down the final section of the output where it says: "you can now join any number of machines by running the following command on each node as root". You need this at later steps for Worker Node to join the cluster.
+
+    example looks like: kubeadm join 20.0.1.2:6443 --token 5o0l5u.dqt17heerrluxwgm --discovery-token-ca-cert-hash sha256:9e52ab903234baa0c1ff8dabde48ec0dc34f5222dcde34a722f20c4e23461710
+
+(2) run the following commands mentioned from the above output as a non-root user. These commands allow a non-root user to use the kubectl tool for configuring the cluster.
 
     # Ctrl + C to exit root user
     $ mkdir -p $HOME/.kube
@@ -127,4 +133,4 @@ To install the Flannel pod network, run the following command:
     kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/a70459be0084506e4ec919aa1c114638878db11b/Documentation/kube-flannel.yml
     
 
-
+After some time, you will notice that all pods shift to the running state
