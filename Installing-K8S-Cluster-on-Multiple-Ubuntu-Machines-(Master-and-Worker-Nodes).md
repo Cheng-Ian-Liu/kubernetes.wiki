@@ -11,3 +11,13 @@ The following steps have to be executed on both the master and node machines. Le
 
     $ sudo su
     # apt-get update
+
+Next, we have to turn off the swap space because Kubernetes will start throwing random errors otherwise. After that you need to open the ‘fstab’ file and comment out the last line which has mention of swap partition.
+
+    # swapoff -a
+    # vim /etc/fstab
+
+If you did not name the 3 VMs properly when you created them, you can always change their names using the command below
+
+    [Optional] # vim /etc/hostname
+
