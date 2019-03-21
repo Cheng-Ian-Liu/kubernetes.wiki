@@ -1,4 +1,4 @@
-Recently I have been experimenting with K8S cluster setup by following K8S documentation and some great online tutorials (reference below). Here are my installation steps:
+Recently I have been experimenting with K8S cluster setup on my lab machines by following K8S documentation and some great online tutorials (reference below). Here are my installation steps (and some issues I ran into), that I would like share with folks.
 
 ## Environment
 
