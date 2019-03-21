@@ -331,4 +331,4 @@ Log in at the corresponding worker node which you want to inspect its log, and r
 # Reference:
 (Website Link: [https://www.edureka.co/blog/install-kubernetes-on-ubuntu](https://www.edureka.co/blog/install-kubernetes-on-ubuntu)
 Video Link: [https://www.youtube.com/watch?v=UWg3ORRRF60](https://www.youtube.com/watch?v=UWg3ORRRF60)). 
-But since the K8S version has been changed (1.11 to latest 1.13) from the online tutorial, please follow the abovemention steps in this wiki page
+But since the K8S version has been changed (1.11 to latest 1.13) from the online tutorial, there were several issues I encountered while following the online tutorial, so please follow my steps in this wiki page, and pay special attention to the steps that I highlighted.
