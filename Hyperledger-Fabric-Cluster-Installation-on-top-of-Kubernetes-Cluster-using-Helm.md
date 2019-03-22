@@ -83,8 +83,8 @@ After downloading, go to the fabric-chart/ directory.
 
 Here is how my values.yaml file look like:
 
-<pre><code>
-ubuntu@k8smaster:~/fabric-chart$ cat values.yaml
+<pre><code>ubuntu@k8smaster:~/fabric-chart$ cat values.yaml
+
 # Default values for fabric.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
@@ -92,24 +92,24 @@ ubuntu@k8smaster:~/fabric-chart$ cat values.yaml
 clusterName: cluster
 # consensus type: kafka, solo
 consensusType: solo
-ordererOrgs:
-  - name: orderer
-    domain: orderer.com
-    template:
-      count: 1
-peerOrgs:
-  - name: org1
-    domain: org1.com
-    template:
-      count: 2
-    users:
-      count: 1
-  - name: org2
-    domain: org2.com
-    template:
-      count: 2
-    users:
-      count: 1
+OrdererOrgs:
+      - Name: orderer
+        Domain: orderer.com
+        Template:
+          Count: 1
+PeerOrgs:
+      - Name: org1
+        Domain: org1.com
+        Template:
+          Count: 2
+        Users:
+          Count: 1
+      - Name: org2
+        Domain: org2.com
+        Template:
+          Count: 2
+        Users:
+          Count: 1
 nfs:
   ip: 20.0.1.2
   basePath: /opt/share
