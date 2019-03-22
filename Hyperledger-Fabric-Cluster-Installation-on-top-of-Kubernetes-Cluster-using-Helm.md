@@ -92,7 +92,24 @@ Here is how my values.yaml file look like:
 clusterName: cluster
 # consensus type: kafka, solo
 consensusType: solo
-
+OrdererOrgs:
+  - Name: orderer
+    Domain: orderer.com
+    Template:
+      Count: 1
+PeerOrgs:
+  - Name: org1
+    Domain: org1.com
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+  - Name: org2
+    Domain: org2.com
+    Template:
+      Count: 2
+    Users:
+      Count: 1
 nfs:
   ip: 20.0.1.2
   basePath: /opt/share
