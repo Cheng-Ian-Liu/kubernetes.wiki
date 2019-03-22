@@ -41,6 +41,28 @@ Now create a new folder (i.e. crypto-gen) in home directory and then create a ne
 
 Use the following the example content (feel free to modify based on your hyperledger fabric topology, but it has to be matched with the file in later steps)
 
+    ubuntu@k8smaster:~/crypto-gen$ cat cluster-config.yaml
+
+    OrdererOrgs:
+      - Name: orderer
+        Domain: orderer.com
+        Template:
+          Count: 1
+
+    PeerOrgs:
+      - Name: org1
+        Domain: org1.com
+        Template:
+          Count: 2
+        Users:
+          Count: 1
+      - Name: org2
+        Domain: org2.com
+        Template:
+          Count: 2
+        Users:
+          Count: 1
+
 
 # Reference:
 * https://www.think-foundry.com/hyperledger-fabric-deployment-using-helm-chart/
