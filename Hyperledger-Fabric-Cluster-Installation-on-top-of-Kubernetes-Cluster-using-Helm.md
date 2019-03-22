@@ -1,5 +1,5 @@
 # Pre-req:
-Please follow my previous article to set up a K8S cluster
+Please follow my previous article to set up a K8S cluster: 
 
 # Helm Installation
 
@@ -18,4 +18,4 @@ Helm consists of two important functional components: the Helm Client and the Ti
 * **Helm Client** is a command-line tool for end users. It is used primarily for developing local charts, managing Chart repositories, and interacting with Tiller Server.
 * **Tiller Server** is installed in the Kubernetes cluster. It accepts requests from the Helm Client and interacts with the Kubernetes API Server, including responding to Helm Client requests, combining Chart and Config to create Releases, installing Charts into Kubernetes and keeping track of status.
 
-#
+# Preparing a NFS server
