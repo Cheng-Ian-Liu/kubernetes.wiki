@@ -73,7 +73,7 @@ Then in the current crypto-gen folder using the cryptogen tool to generate the c
 
 # Downloading the Helm Chart
 
-Download the example helm chart via git clone:
+Download the example helm chart via git clone: (currently I am using this chart developed by others as a template to modify based on)
 
     ubuntu@k8smaster:~$ git clone https://github.com/LordGoodman/fabric-chart
 
