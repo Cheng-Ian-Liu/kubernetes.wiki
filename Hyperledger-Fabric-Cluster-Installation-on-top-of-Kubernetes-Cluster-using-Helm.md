@@ -39,7 +39,7 @@ Now create a new folder (i.e. crypto-gen) in home directory and then create a ne
     ubuntu@k8smaster:~$ cd crypto-gen/
     ubuntu@k8smaster:~/crypto-gen$ vim cluster-config.yaml
 
-Use the following the example content (feel free to modify based on your hyperledger fabric topology, but it has to be matched with the file in later steps)
+Use the following the example content (feel free to modify based on your hyperledger fabric topology)
 
     ubuntu@k8smaster:~/crypto-gen$ cat cluster-config.yaml
 
@@ -63,6 +63,58 @@ Use the following the example content (feel free to modify based on your hyperle
         Users:
           Count: 1
 
+# Downloading the Helm Chart
+
+Download the example helm chart via git clone:
+
+    ubuntu@k8smaster:~$ git clone https://github.com/LordGoodman/fabric-chart
+
+After downloading, go to the fabric-chart/ directory. 
+
+    ubuntu@k8smaster:~$ cd fabric-chart/
+
+## Editing “values.yaml” of the chart
+
+* Select the consensus algorithm: “consensusType” is used to configure consensus algorithm: solo or Kafka. Helm will render the deployment templates accordingly.
+
+* Modify the definition of organization: since the “crypto-config” directory generated in step 3 contains an hierarchy of subdirectories based on the file “cluster-config.yaml”, the same information needs to be included into “values.yaml” to ensure that Fabric nodes could find their certificate files correctly. The easiest way is to copy the content of the above “cluster-config.yaml” to “values.yaml”.
+
+* Configure the NFS server, add NFS server information to let Fabric nodes load their configuration files in the Kubernetes environment.
+
+Here is how my values.yaml file look like:
+
+</pre></code>
+ubuntu@k8smaster:~/fabric-chart$ cat values.yaml
+
+# Default values for fabric.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+clusterName: cluster
+# consensus type: kafka, solo
+consensusType: solo
+ordererOrgs:
+  - name: orderer
+    domain: orderer.com
+    template:
+      count: 1
+peerOrgs:
+  - name: org1
+    domain: org1.com
+    template:
+      count: 2
+    users:
+      count: 1
+  - name: org2
+    domain: org2.com
+    template:
+      count: 2
+    users:
+      count: 1
+nfs:
+  ip: 20.0.1.2
+  basePath: /opt/share
+</code></pre>
 
 # Reference:
 * https://www.think-foundry.com/hyperledger-fabric-deployment-using-helm-chart/
