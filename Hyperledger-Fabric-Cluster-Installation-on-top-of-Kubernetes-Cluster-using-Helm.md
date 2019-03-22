@@ -129,7 +129,7 @@ The certificate files generated in previous step () are stored in a directory ca
 
 For example, assuming that the directory exported by the NFS server is “/opt/share”, “crypto-config” should be placed in the following path:
 
-“/opt/share/'<clusterName'>/resources/crypto-config”, where clusterName is used to distinguish different instances of Fabric cluster. In our sample values.yaml in last step, the clusterName is mycluster.
+“/opt/share/<'clusterName'>/resources/crypto-config”, where clusterName is used to distinguish different instances of Fabric cluster. In our sample values.yaml in last step, the clusterName is mycluster.
 
 
 
