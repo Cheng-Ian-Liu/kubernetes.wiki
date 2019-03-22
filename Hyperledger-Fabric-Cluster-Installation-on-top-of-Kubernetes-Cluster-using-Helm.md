@@ -63,6 +63,14 @@ Use the following the example content (feel free to modify based on your hyperle
         Users:
           Count: 1
 
+Then in the current crypto-gen folder using the cryptogen tool to generate the crypto-config folder
+
+    ubuntu@k8smaster:~/crypto-gen$ ../bin/cryptogen generate --config=cluster-config.yaml
+
+    ubuntu@k8smaster:~/crypto-gen$ ls
+    cluster-config.yaml  crypto-config
+
+
 # Downloading the Helm Chart
 
 Download the example helm chart via git clone:
@@ -89,7 +97,7 @@ Here is how my values.yaml file look like:
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-clusterName: cluster
+clusterName: mycluster
 # consensus type: kafka, solo
 consensusType: solo
 OrdererOrgs:
@@ -115,6 +123,13 @@ nfs:
   basePath: /opt/share
 </code></pre>
 
+# Moving the certificates to NFS server
+
+The certificate files generated in previous step () are stored in a directory called “crypto-config/”. To allow Fabric nodes to obtain the certificate information, the certificate files should be copied onto the NFS server so that the nodes can access the certificate files through PV (persistent volume).
+
+For example, assuming that the directory exported by the NFS server is “/opt/share”, “crypto-config” should be placed in the following path:
+
+“/opt/share/<clusterName>/resources/crypto-config”, where clusterName is used to distinguish different instances of Fabric cluster. In our sample values.yaml in last step, the clusterName is mycluster.
 
 
 
