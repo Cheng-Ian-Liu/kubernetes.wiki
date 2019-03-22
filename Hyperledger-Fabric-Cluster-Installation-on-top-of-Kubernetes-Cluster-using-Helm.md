@@ -19,3 +19,9 @@ Helm consists of two important functional components: the Helm Client and the Ti
 * **Tiller Server** is installed in the Kubernetes cluster. It accepts requests from the Helm Client and interacts with the Kubernetes API Server, including responding to Helm Client requests, combining Chart and Config to create Releases, installing Charts into Kubernetes and keeping track of status.
 
 # Preparing a NFS server
+
+
+
+# Reference:
+* https://www.think-foundry.com/hyperledger-fabric-deployment-using-helm-chart/
+* https://vitux.com/install-nfs-server-and-client-on-ubuntu/
