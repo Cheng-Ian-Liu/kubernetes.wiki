@@ -131,6 +131,80 @@ For example, assuming that the directory exported by the NFS server is “/opt/s
 
 “/opt/share/<'clusterName'>/resources/crypto-config”, where 'clusterName' is used to distinguish different instances of Fabric cluster. In our sample values.yaml in last step, the clusterName is mycluster.
 
+Since my NFS server is the same machine as my master node. I just copy the folder over. (you may need to create the /opt/share/mycluster/resources folder first before you copy)
+
+    ubuntu@k8smaster:~/crypto-gen$ cp -r crypto-config /opt/share/mycluster/resources/
+
+# Deploy Helm Chart to k8s cluster
+
+After the above steps, use the following command in the fabric-chart folder to deploy the Fabric to the Kubernetes cluster:   
+
+    ubuntu@k8smaster:~$ cd ~/fabric-chart/
+    ubuntu@k8smaster:~/fabric-chart$ helm install .
+
+Then you should see the following:
+
+<pre><code>NAME:   ugly-crocodile
+LAST DEPLOYED: Thu Mar 21 23:51:02 2019
+NAMESPACE: default
+STATUS: DEPLOYED
+
+RESOURCES:
+==> v1/Namespace
+NAME               STATUS  AGE
+orderer-mycluster  Active  1s
+org1-mycluster     Active  1s
+org2-mycluster     Active  1s
+
+==> v1/PersistentVolume
+NAME                      CAPACITY  ACCESS MODES  RECLAIM POLICY  STATUS  CLAIM                                       STORAGECLASS  REASON  AGE
+orderer-mycluster-shared  500Mi     RWX           Retain          Bound   orderer-mycluster/orderer-mycluster-shared  1s
+org1-mycluster-cli        500Mi     RWX           Retain          Bound   org1-mycluster/org1-mycluster-cli           1s
+org1-mycluster-shared     500Mi     RWX           Retain          Bound   org1-mycluster/org1-mycluster-shared        1s
+org2-mycluster-cli        500Mi     RWX           Retain          Bound   org2-mycluster/org2-mycluster-cli           1s
+org2-mycluster-shared     500Mi     RWX           Retain          Bound   org2-mycluster/org2-mycluster-shared        1s
+
+==> v1/PersistentVolumeClaim
+NAME                      STATUS  VOLUME                    CAPACITY  ACCESS MODES  STORAGECLASS  AGE
+orderer-mycluster-shared  Bound   orderer-mycluster-shared  500Mi     RWX           1s
+org1-mycluster-cli        Bound   org1-mycluster-cli        500Mi     RWX           1s
+org1-mycluster-shared     Bound   org1-mycluster-shared     500Mi     RWX           1s
+org2-mycluster-cli        Bound   org2-mycluster-cli        500Mi     RWX           1s
+org2-mycluster-shared     Bound   org2-mycluster-shared     500Mi     RWX           1s
+
+==> v1/Pod(related)
+NAME                      READY  STATUS             RESTARTS  AGE
+ca-5b5f97cb5-b2q5g        0/1    ContainerCreating  0         0s
+ca-5dcc67f95f-jzct5       0/1    Pending            0         0s
+cli-56bd6f67cd-4pvsv      0/1    Pending            0         0s
+cli-84987dd495-2tz8r      0/1    Pending            0         0s
+orderer0-9db5f569d-762b4  0/1    ContainerCreating  0         0s
+peer0-5fcb976757-rfs76    0/2    Pending            0         0s
+peer0-857b58fd84-6gwfs    0/2    ContainerCreating  0         0s
+peer1-54b7b6b897-64q2z    0/2    ContainerCreating  0         0s
+
+==> v1/Service
+NAME      TYPE       CLUSTER-IP      EXTERNAL-IP  PORT(S)                     AGE
+ca        ClusterIP  10.99.14.14     <none>       7054/TCP                    0s
+orderer0  ClusterIP  10.101.228.111  <none>       7050/TCP                    0s
+peer0     ClusterIP  10.97.199.221   <none>       7051/TCP,7052/TCP,7053/TCP  0s
+peer1     ClusterIP  10.109.89.143   <none>       7051/TCP,7052/TCP,7053/TCP  0s
+
+==> v1beta1/Deployment
+NAME      READY  UP-TO-DATE  AVAILABLE  AGE
+ca        0/1    0           0          0s
+cli       0/1    0           0          0s
+orderer0  0/1    1           0          0s
+peer0     0/1    1           0          0s
+peer1     0/1    0           0          0s
+
+==> v1beta1/Ingress
+NAME      HOSTS  ADDRESS  PORTS  AGE
+ca        *      80       0s
+orderer0  *      80       0s
+peer0     *      80       0s
+peer1     *      80       0s
+</code></pre>
 
 
 
